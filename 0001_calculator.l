@@ -12,6 +12,8 @@
 
 "+"                 { return ADD; }
 "-"                 { return SUB; }
+"*"                 { return MUL; }
+"/"                 { return DIV; }
 
 [ \t]+              { /* ignore */ }
 \n                  { return EOL; }

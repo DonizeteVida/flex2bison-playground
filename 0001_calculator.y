@@ -16,25 +16,38 @@
 %token HEXADECIMAL
 
 %token ADD, SUB
+%token MUL, DIV
 
 %token EOL
 
 %%
 
 calculator: %empty
-    | calculator additive_expression EOL { printf("= %d\n", $2); }
+    | calculator add_expression EOL { printf("= %d\n", $2); }
     ;
 
-additive_expression: number
+add_expression: mul_expression
     // 1 + 2
     // ((1 + 2) + 3)
     // (((1 + 2) + 3) + 4)
-    | additive_expression ADD number     { $$ = $1 + $3; }
+    | add_expression ADD mul_expression     { $$ = $1 + $3; }
 
     // 4 - 3 or 
     // ((4 - 3) - 2)
     // (((4 - 3) - 2) - 1)
-    | additive_expression SUB number     { $$ = $1 - $3; }
+    | add_expression SUB mul_expression     { $$ = $1 - $3; }
+    ;
+
+mul_expression: number
+    // 1 * 2
+    // ((1 * 2) * 3)
+    // (((1 * 2) * 3) * 4)
+    | mul_expression MUL number             { $$ = $1 * $3; }
+
+    // 4 / 3 or
+    // ((4 / 3) / 2)
+    // (((4 / 3) / 2) / 1)
+    | mul_expression DIV number             { $$ = $1 / $3; }
     ;
 
 number: BINARY 
