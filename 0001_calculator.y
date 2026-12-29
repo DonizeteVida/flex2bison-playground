@@ -11,6 +11,7 @@
     }
 }
 
+%token BINARY
 %token DECIMAL
 %token HEXADECIMAL
 %token EOL
@@ -21,7 +22,8 @@ calculator: %empty
     | calculator NUMBER EOL { printf("= %d\n", $2); }
     ;
 
-NUMBER: DECIMAL
+NUMBER: BINARY 
+    | DECIMAL
     | HEXADECIMAL
     ;
 
