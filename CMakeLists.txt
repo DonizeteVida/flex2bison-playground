@@ -58,3 +58,5 @@ function(flex_and_bison_target)
         FLEX::fl
     )
 endfunction()
+
+flex_and_bison_target(0001_calculator)
