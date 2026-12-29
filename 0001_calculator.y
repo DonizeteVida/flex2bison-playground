@@ -14,15 +14,23 @@
 %token BINARY
 %token DECIMAL
 %token HEXADECIMAL
+
+%token ADD, SUB
+
 %token EOL
 
 %%
 
 calculator: %empty
-    | calculator NUMBER EOL { printf("= %d\n", $2); }
+    | calculator additive_expression EOL { printf("= %d\n", $2); }
     ;
 
-NUMBER: BINARY 
+additive_expression: number
+    | number ADD number     { $$ = $1 + $3; }
+    | number SUB number     { $$ = $1 - $3; }
+    ;
+
+number: BINARY 
     | DECIMAL
     | HEXADECIMAL
     ;
