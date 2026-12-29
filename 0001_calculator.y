@@ -26,8 +26,15 @@ calculator: %empty
     ;
 
 additive_expression: number
-    | number ADD number     { $$ = $1 + $3; }
-    | number SUB number     { $$ = $1 - $3; }
+    // 1 + 2
+    // ((1 + 2) + 3)
+    // (((1 + 2) + 3) + 4)
+    | additive_expression ADD number     { $$ = $1 + $3; }
+
+    // 4 - 3 or 
+    // ((4 - 3) - 2)
+    // (((4 - 3) - 2) - 1)
+    | additive_expression SUB number     { $$ = $1 - $3; }
     ;
 
 number: BINARY 
