@@ -15,6 +15,9 @@
 "*"                 { return MUL; }
 "/"                 { return DIV; }
 
+"("                 { return LPAREN; }
+")"                 { return RPAREN; }
+
 [ \t]+              { /* ignore */ }
 \n                  { return EOL; }
 
