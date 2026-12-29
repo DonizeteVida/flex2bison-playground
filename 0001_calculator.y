@@ -12,12 +12,17 @@
 }
 
 %token DECIMAL
+%token HEXADECIMAL
 %token EOL
 
 %%
 
 calculator: %empty
-    | calculator DECIMAL EOL { printf("= %d\n", $2); }
+    | calculator NUMBER EOL { printf("= %d\n", $2); }
+    ;
+
+NUMBER: DECIMAL
+    | HEXADECIMAL
     ;
 
 %%
